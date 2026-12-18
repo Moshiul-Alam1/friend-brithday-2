@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন • Alishva Ahmed</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Editorial Serif & Poetic Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Typography Tokens */
+        .font-bangla-ui { font-family: 'Hind Siliguri', sans-serif; }
+        .font-bangla-poetic { font-family: 'Noto Serif Bengali', serif; }
+        .font-editorial { font-family: 'Playfair Display', 'Cormorant Garamond', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+
+        /* Starlight Rose-Gold & Velvet Plum Theme */
+        :root {
+            --velvet-deep: #140814;
+            --velvet-plum: #240f24;
+            --rose-gold: #e6b8a2;
+            --rose-gold-light: #f7dfd4;
+            --blush-soft: #f2c6d4;
+            --warm-gold: #d4af37;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, #2d1229 0%, #190a18 45%, #0e050e 100%);
+            color: #fdf6f8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Editorial Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(230, 184, 162, 0.08) 1px, transparent 0);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Panels */
+        .editorial-glass {
+            background: linear-gradient(145deg, rgba(255, 235, 240, 0.08), rgba(36, 15, 36, 0.55));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(230, 184, 162, 0.25);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .rose-gold-text {
+            background: linear-gradient(135deg, #fce9e1 0%, #e6b8a2 45%, #f5d6c6 75%, #c9967e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rose-gold-btn {
+            background: linear-gradient(135deg, #f3d2c1 0%, #e2a794 50%, #c88d7c 100%);
+            color: #240c1f;
+            box-shadow: 0 10px 30px rgba(226, 167, 148, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .rose-gold-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 16px 38px rgba(226, 167, 148, 0.55);
+        }
+        .rose-gold-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Magazine Arch Frame */
+        .arch-showcase {
+            border-radius: 220px 220px 24px 24px;
+            border: 2px solid rgba(230, 184, 162, 0.55);
+            box-shadow: 0 0 0 6px rgba(230, 184, 162, 0.1), 0 28px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Glowing Pulse Badge */
+        @keyframes softGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(242, 198, 212, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(242, 198, 212, 0.55); }
+        }
+        .badge-glow {
+            animation: softGlow 3s ease-in-out infinite;
+        }
+
+        /* Candle Flame Animation */
+        @keyframes candleFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 0.9; }
+        }
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: candleFlicker 0.45s ease-in-out infinite;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .candle-flame.out {
+            opacity: 0;
+            transform: scale(0.1) translateY(8px);
+            animation: none;
+        }
+
+        /* VIP Ticket Dashed Cutouts */
+        .vip-ticket {
+            background: linear-gradient(135deg, #2b1126 0%, #1d0a1a 100%);
+            border: 1.5px dashed rgba(230, 184, 162, 0.6);
+            position: relative;
+        }
+        .vip-ticket::before, .vip-ticket::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #140814;
+            transform: translateY(-50%);
+            border: 1.5px dashed rgba(230, 184, 162, 0.45);
+        }
+        .vip-ticket::before { left: -15px; }
+        .vip-ticket::after { right: -15px; }
+
+        /* 3D Flip Gift Cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Smooth Reveal Transition */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Playful Dodge Button */
+        #wait-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="font-bangla-ui antialiased selection:bg-pink-300 selection:text-purple-950">
+
+    <!-- Floating Petals & Sparkles Canvas -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Custom Toast / Modal (No alert()) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div id="modal-panel" class="editorial-glass max-w-sm w-full rounded-3xl p-7 text-center transform scale-95 transition-transform duration-300">
+            <div id="modal-icon" class="text-5xl mb-3">✨</div>
+            <h3 id="modal-title" class="text-2xl font-bold rose-gold-text mb-2 font-bangla-poetic">শুভকামনা!</h3>
+            <p id="modal-text" class="text-pink-100/90 text-base leading-relaxed mb-6"></p>
+            <button onclick="closeModal()" class="rose-gold-btn w-full py-3 rounded-2xl font-bold text-base">
+                ঠিক আছে! 😊
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- 1. HERO / GRAND REVEAL (MAGAZINE COVER STYLE)    -->
+    <!-- ================================================ -->
+    <header class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 text-center">
+        <div class="max-w-lg w-full flex flex-col items-center">
+            
+            <!-- Glowing Editorial Badge -->
+            <div class="badge-glow inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-rose-200/35 text-xs sm:text-sm tracking-wide text-rose-100 mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                <span>শুভ জন্মদিন • ১৯ ডিসেম্বর</span>
+            </div>
+
+            <!-- Magazine Arch Photo Showcase -->
+            <div class="relative w-64 sm:w-72 mb-7">
+                <!-- Subtle Decorative Halo -->
+                <div class="absolute -inset-4 bg-gradient-to-t from-rose-400/20 via-pink-300/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="arch-showcase relative overflow-hidden aspect-[3/4] bg-[#2a1226]">
+                    <img 
+                        src="23155.jpg" 
+                        alt="Alishva Ahmed"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                        onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+                    >
+                    <!-- Clean Editorial Fallback if photo isn't in same folder yet -->
+                    <div id="photo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#3d1c38] to-[#1e0b1c]">
+                        <span class="text-5xl mb-3">🌸</span>
+                        <p class="font-editorial text-2xl rose-gold-text italic">Alishva Ahmed</p>
+                        <p class="text-xs text-rose-200/70 mt-2">Special Birthday Edition</p>
+                    </div>
+                    <!-- Soft Vignette Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#140814]/80 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-0 right-0 text-center px-3">
+                        <span class="font-cormorant italic text-rose-100/90 text-sm tracking-widest uppercase">Birthday Edition • 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Name in Editorial Serif -->
+            <p class="text-xs uppercase tracking-[0.28em] text-rose-200/70 mb-1">A Special Tribute For</p>
+            <h1 class="font-editorial text-5xl sm:text-6xl font-bold rose-gold-text leading-tight drop-shadow-lg mb-3">
+                Alishva Ahmed
+            </h1>
+            <p class="font-bangla-poetic text-base sm:text-lg text-rose-100/85 max-w-sm leading-relaxed mb-8">
+                একজন দারুণ অনলাইন বেস্ট ফ্রেন্ডের জন্য ভালোবাসা, হাসি আর ছোট্ট কিছু সারপ্রাইজে সাজানো আজকের এই বিশেষ আয়োজন।
+            </p>
+
+            <!-- Unlock Button (Chime + Confetti + Scroll) -->
+            <button onclick="unlockExperience()" class="rose-gold-btn px-9 py-4 rounded-full font-bold text-lg flex items-center gap-2.5">
+                <span>সারপ্রাইজটি আনলক করো</span>
+                <span>✨</span>
+            </button>
+
+            <p id="audio-hint" class="text-xs text-rose-200/55 mt-4">মিষ্টি মিউজিকাল চাইম শুনতে বাটনে ট্যাপ করো 🎵</p>
+        </div>
+    </header>
+
+    <!-- ================================================ -->
+    <!-- MAIN UNLOCKED CONTENT                            -->
+    <!-- ================================================ -->
+    <main id="unlocked-sections" class="relative z-10 max-w-2xl mx-auto px-4 pb-20 space-y-16 hidden">
+
+        <!-- ================================================ -->
+        <!-- 2. POETIC LETTER: কখনো দেখা হয়নি, তবুও সবচেয়ে কাছের -->
+        <!-- ================================================ -->
+        <section class="editorial-glass rounded-[2rem] p-7 sm:p-11 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-44 h-44 bg-rose-300/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-rose-200/20 pb-5 mb-6">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.22em] text-rose-300/80 font-cormorant">Editorial Letter</p>
+                    <h2 class="font-bangla-poetic text-2xl sm:text-3xl font-bold rose-gold-text mt-1">
+                        কখনো দেখা হয়নি, তবুও সবচেয়ে কাছের
+                    </h2>
+                </div>
+                <span class="text-3xl">💌</span>
+            </div>
+
+            <div class="font-bangla-poetic text-rose-50/90 text-base sm:text-lg leading-[1.95] space-y-5">
+                <p>
+                    প্রিয় <span class="font-editorial text-xl text-rose-200 font-semibold">Alishva Ahmed</span>,
+                </p>
+                <p>
+                    পৃথিবীর অনেক মানুষের সাথেই আমাদের প্রতিদিন দেখা হয়, কিন্তু সবাই আপন হয় না। অথচ তোমার সাথে কখনো সামনাসামনি দেখা না হয়েও তুমি আমার সবচেয়ে ভালো বন্ধু—একদম বেস্ট ফ্রেন্ডের মতো!
+                </p>
+                <p>
+                    অনলাইনের এই ছোট্ট জগতে তোমার মতো আন্তরিক, হাসিখুশি আর ভালো মনের মানুষ পাওয়া সত্যিই ভাগ্যের ব্যাপার। আজ তোমার জন্মদিনে মন থেকে দোয়া করি—তোমার জীবনের প্রতিটি দিন যেন গোলাপি আলো, শান্তি, সফলতা আর অসংখ্য সুন্দর স্মৃতিতে ভরে থাকে।
+                </p>
+                <p class="text-rose-200 font-medium pt-2">
+                    সবসময় নিজের মতো করে থেকো, হাসিখুশি থেকো। আবারও অনেক অনেক শুভকামনা! 🤍✨
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- 3. INTERACTIVE BIRTHDAY CAKE                     -->
+        <!-- ================================================ -->
+        <section class="editorial-glass rounded-[2rem] p-7 sm:p-10 text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-rose-300/80 font-cormorant mb-1">Make A Wish</p>
+            <h2 class="font-bangla-poetic text-2xl sm:text-3xl font-bold rose-gold-text mb-2">
+                জন্মদিনের কেক ও উইশ 🎂
+            </h2>
+            <p class="text-rose-100/80 text-sm sm:text-base mb-6">
+                মনে মনে একটা সুন্দর ইচ্ছা করো, তারপর কেকে ট্যাপ করে মোমবাতিগুলো নিভিয়ে দাও!
+            </p>
+
+            <!-- Tap-to-Blow Interactive SVG Cake -->
+            <div onclick="blowCandles()" class="cursor-pointer inline-block select-none group" title="মোমবাতি নেভাতে ট্যাপ করো">
+                <svg class="w-60 h-52 sm:w-64 sm:h-56 overflow-visible mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Gold Cake Stand -->
+                    <ellipse cx="110" cy="160" rx="88" ry="12" fill="rgba(230,184,162,0.28)" />
+                    <ellipse cx="110" cy="155" rx="80" ry="10" fill="#e6b8a2" />
+
+                    <!-- Bottom Layer -->
+                    <rect x="44" y="108" width="132" height="47" rx="10" fill="#4a1d3a" stroke="#e6b8a2" stroke-width="1.5"/>
+                    <path d="M44 118C44 118 59 132 74 118C89 104 104 132 119 118C134 104 149 132 164 118C171 112 176 118 176 118V112C176 106 171 102 164 102H56C49 102 44 106 44 112V118Z" fill="#f7dfd4" />
+
+                    <!-- Top Layer -->
+                    <rect x="66" y="68" width="88" height="40" rx="8" fill="#66294e" stroke="#e6b8a2" stroke-width="1.5"/>
+                    <path d="M66 76C66 76 78 88 90 76C102 64 114 88 126 76C138 64 154 76 154 76V70C154 65 150 62 144 62H76C70 62 66 65 66 70V76Z" fill="#fce9e1" />
+
+                    <!-- Golden Pearls -->
+                    <circle cx="62" cy="150" r="3" fill="#f3d2c1"/>
+                    <circle cx="84" cy="153" r="3" fill="#f3d2c1"/>
+                    <circle cx="110" cy="154" r="3" fill="#f3d2c1"/>
+                    <circle cx="136" cy="153" r="3" fill="#f3d2c1"/>
+                    <circle cx="158" cy="150" r="3" fill="#f3d2c1"/>
+
+                    <!-- Candle 1 -->
+                    <rect x="82" y="34" width="7" height="28" rx="3" fill="#f7dfd4"/>
+                    <path id="c-flame-1" class="candle-flame" d="M85.5 12C85.5 12 92 21 92 26C92 29.6 89.1 32 85.5 32C81.9 32 79 29.6 79 26C79 21 85.5 12 85.5 12Z" fill="#fbbf24"/>
+
+                    <!-- Candle 2 -->
+                    <rect x="106.5" y="28" width="7" height="34" rx="3" fill="#f2c6d4"/>
+                    <path id="c-flame-2" class="candle-flame" d="M110 6C110 6 116.5 15 116.5 20C116.5 23.6 113.6 26 110 26C106.4 26 103.5 23.6 103.5 20C103.5 15 110 6 110 6Z" fill="#f59e0b"/>
+
+                    <!-- Candle 3 -->
+                    <rect x="131" y="34" width="7" height="28" rx="3" fill="#f7dfd4"/>
+                    <path id="c-flame-3" class="candle-flame" d="M134.5 12C134.5 12 141 21 141 26C141 29.6 138.1 32 134.5 32C130.9 32 128 29.6 128 26C128 21 134.5 12 134.5 12Z" fill="#fbbf24"/>
+                </svg>
+            </div>
+
+            <div class="mt-4">
+                <button id="blow-cake-btn" onclick="blowCandles()" class="px-7 py-3 rounded-full border border-rose-200/50 bg-rose-200/15 hover:bg-rose-200/25 text-rose-100 font-semibold transition">
+                    ফুঁ দিয়ে মোমবাতি নেভাও 🕯️
+                </button>
+            </div>
+
+            <p id="wish-result" class="hidden mt-5 font-bangla-poetic text-lg text-amber-200">
+                ইয়াহু! তোমার সব স্বপ্ন আর মনের ইচ্ছাগুলো আজ থেকেই পূরণ হতে শুরু করুক, Alishva Ahmed! 💖✨
+            </p>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- 4. PLAYFUL VIP TICKET: গার্লফ্রেন্ড প্রমিজ রিমাইন্ডার -->
+        <!-- ================================================ -->
+        <section class="space-y-4">
+            <div class="text-center">
+                <p class="text-xs uppercase tracking-[0.22em] text-rose-300/80 font-cormorant">Official Reminder</p>
+                <h2 class="font-bangla-poetic text-2xl sm:text-3xl font-bold rose-gold-text mt-1">
+                    বন্ধুত্বের চুক্তিপত্র / VIP রিমাইন্ডার টিকিট 🎟️
+                </h2>
+            </div>
+
+            <div class="vip-ticket rounded-3xl p-7 sm:p-9 text-center shadow-2xl">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-300/15 border border-amber-200/35 text-amber-200 text-xs tracking-widest uppercase mb-4">
+                    Priority #01 • Valid Until Fulfilled
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-bold text-rose-100 mb-3 font-bangla-poetic">
+                    "গার্লফ্রেন্ড প্রমিজ রিমাইন্ডার" 😂
+                </h3>
+
+                <p class="text-rose-100/90 text-base sm:text-lg leading-relaxed max-w-md mx-auto mb-7">
+                    মনে আছে তো? তুমি কথা দিয়েছিলে আমার জন্য একটা গার্লফ্রেন্ড ব্যবস্থা করে দিবে! আজকে তোমার বার্থডে, তাই এই ভিআইপি টিকিট দিয়ে একটু মনে করিয়ে দিলাম। আপডেট কতদূর ম্যাডাম? 😜
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <button onclick="promiseAccepted()" class="rose-gold-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-base">
+                        হ্যাঁ, অবশ্যই দেখছি! 😂
+                    </button>
+                    <button id="wait-btn" onmouseenter="dodgeWaitBtn()" onclick="promiseWait()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-rose-200/40 bg-white/5 hover:bg-white/15 text-rose-100 font-semibold text-base">
+                        একটু সময় দাও না! 😅
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- 5. 3 INTERACTIVE MYSTERY GIFT CARDS (3D FLIP)    -->
+        <!-- ================================================ -->
+        <section class="space-y-6 text-center">
+            <div>
+                <p class="text-xs uppercase tracking-[0.22em] text-rose-300/80 font-cormorant">Tap To Reveal</p>
+                <h2 class="font-bangla-poetic text-2xl sm:text-3xl font-bold rose-gold-text mt-1">
+                    ৩টি মিস্ট্রি গিফট কার্ড 🎁
+                </h2>
+                <p class="text-rose-100/75 text-sm sm:text-base mt-1">প্রতিটি কার্ডে ট্যাপ করে ভেতরের উইশ দেখে নাও!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="flipGiftCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front editorial-glass flex flex-col items-center justify-center p-5">
+                            <span class="text-4xl mb-2">🎁</span>
+                            <p class="font-bangla-poetic font-semibold text-rose-200">মিস্ট্রি কার্ড ১</p>
+                            <span class="text-xs text-rose-200/60 mt-1">ট্যাপ করে খোলো</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-[#3f1c37] to-[#230d20] border border-rose-300/45 flex flex-col items-center justify-center p-5 shadow-xl">
+                            <span class="text-3xl mb-2">😊</span>
+                            <p class="font-bangla-poetic text-lg font-bold rose-gold-text">হাসিখুশি থেকো</p>
+                            <p class="text-xs text-rose-100/80 mt-1">তোমার হাসিটা সবসময় এমনই সুন্দর থাকুক!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="flipGiftCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front editorial-glass flex flex-col items-center justify-center p-5">
+                            <span class="text-4xl mb-2">✨</span>
+                            <p class="font-bangla-poetic font-semibold text-rose-200">মিস্ট্রি কার্ড ২</p>
+                            <span class="text-xs text-rose-200/60 mt-1">ট্যাপ করে খোলো</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-[#3f1c37] to-[#230d20] border border-rose-300/45 flex flex-col items-center justify-center p-5 shadow-xl">
+                            <span class="text-3xl mb-2">🌟</span>
+                            <p class="font-bangla-poetic text-lg font-bold rose-gold-text">সব স্বপ্ন পূরণ হোক</p>
+                            <p class="text-xs text-rose-100/80 mt-1">জীবনের প্রতিটি পথে সফলতা তোমার হোক!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="flipGiftCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front editorial-glass flex flex-col items-center justify-center p-5">
+                            <span class="text-4xl mb-2">🤍</span>
+                            <p class="font-bangla-poetic font-semibold text-rose-200">মিস্ট্রি কার্ড ৩</p>
+                            <span class="text-xs text-rose-200/60 mt-1">ট্যাপ করে খোলো</span>
+                        </div>
+                        <div class="flip-back bg-gradient-to-br from-[#3f1c37] to-[#230d20] border border-rose-300/45 flex flex-col items-center justify-center p-5 shadow-xl">
+                            <span class="text-3xl mb-2">🌸</span>
+                            <p class="font-bangla-poetic text-lg font-bold rose-gold-text">সবসময় এমনই ভালো থেকো</p>
+                            <p class="text-xs text-rose-100/80 mt-1">দূরে থাকলেও আমাদের বন্ধুত্ব অটুট থাকুক!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================ -->
+        <!-- 6. CLEAN FOOTER                                  -->
+        <!-- ================================================ -->
+        <footer class="text-center pt-8 border-t border-rose-200/15">
+            <p class="text-sm text-rose-200/75 leading-relaxed">
+                ভালোবাসা ও সুন্দর বন্ধুত্বের সাথে তৈরি • শুধুই
+                <span class="font-editorial text-base text-rose-200 font-semibold">Alishva Ahmed</span>-এর জন্য
+            </p>
+            <p class="text-xs text-rose-300/50 mt-1 font-cormorant tracking-widest uppercase">
+                Happy Birthday • December 19
+            </p>
+        </footer>
+    </main>
+
+    <!-- ================================================ -->
+    <!-- JAVASCRIPT: CANVAS, WEB AUDIO, CONFETTI, LOGIC   -->
+    <!-- ================================================ -->
+    <script>
+        /* ----------------------------------------
+           1. Floating Rose Petals & Sparkles Canvas
+        ---------------------------------------- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 5 + 3;
+                this.speedY = Math.random() * 0.9 + 0.35;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.02;
+                this.opacity = Math.random() * 0.45 + 0.2;
+                this.isSparkle = Math.random() > 0.65;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.2;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) {
+                    this.reset();
+                    this.y = -15;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.globalAlpha = this.opacity;
+
+                if (this.isSparkle) {
+                    ctx.fillStyle = '#f7dfd4';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#f2c6d4';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 42; i++) {
+            particles.push(new Petal());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        /* ----------------------------------------
+           2. Web Audio API Soft Musical Chime
+        ---------------------------------------- */
+        function playChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioCtx();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.14);
+
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + idx * 0.14 + 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.14 + 1.2);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.14);
+                    osc.stop(audioCtx.currentTime + idx * 0.14 + 1.25);
+                });
+            } catch (e) {
+                // Gracefully skip audio if blocked by browser
+            }
+        }
+
+        /* ----------------------------------------
+           3. Rose-Gold Confetti Shower
+        ---------------------------------------- */
+        function fireRoseConfetti(count = 85) {
+            confetti({
+                particleCount: count,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#f7dfd4', '#e6b8a2', '#f2c6d4', '#d4af37', '#ffffff']
+            });
+        }
+
+        /* ----------------------------------------
+           4. Unlock Hero Experience
+        ---------------------------------------- */
+        let isUnlocked = false;
+        function unlockExperience() {
+            playChime();
+            fireRoseConfetti(110);
+            setTimeout(() => fireRoseConfetti(70), 300);
+
+            const sections = document.getElementById('unlocked-sections');
+            if (!isUnlocked) {
+                isUnlocked = true;
+                sections.classList.remove('hidden');
+                document.getElementById('audio-hint').innerText = 'নিচে স্ক্রল করে সব সারপ্রাইজগুলো দেখো! ↓';
+            }
+
+            setTimeout(() => {
+                sections.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 350);
+        }
+
+        /* ----------------------------------------
+           5. Interactive Cake Candles
+        ---------------------------------------- */
+        let candlesOut = false;
+        function blowCandles() {
+            if (candlesOut) {
+                showModal('🎂', 'উইশ সম্পন্ন!', 'মোমবাতি আগেই নিভানো হয়েছে! এবার কেক খাওয়ানোর পালা, Alishva Ahmed! 😄');
+                return;
+            }
+            candlesOut = true;
+            playChime();
+            ['c-flame-1', 'c-flame-2', 'c-flame-3'].forEach(id => {
+                document.getElementById(id).classList.add('out');
+            });
+
+            // Massive celebration confetti
+            fireRoseConfetti(120);
+            setTimeout(() => {
+                confetti({ particleCount: 70, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 70, angle: 120, spread: 55, origin: { x: 1 } });
+            }, 250);
+
+            document.getElementById('blow-cake-btn').innerText = 'উইশ সম্পন্ন হয়েছে ✨';
+            document.getElementById('wish-result').classList.remove('hidden');
+
+            setTimeout(() => {
+                showModal(
+                    '💖',
+                    'ইয়াহু! শুভ জন্মদিন!',
+                    'তোমার মনের সব সুন্দর ইচ্ছাগুলো যেন খুব তাড়াতাড়ি পূরণ হয়! সবসময় ভালো থেকো, Alishva Ahmed! ✨'
+                );
+            }, 600);
+        }
+
+        /* ----------------------------------------
+           6. Playful VIP Promise Ticket
+        ---------------------------------------- */
+        function promiseAccepted() {
+            playChime();
+            fireRoseConfetti(90);
+            showModal(
+                '😂🎉',
+                'বাহ! একদম সেরা বন্ধু!',
+                'এই কথাটাই শুনতে চেয়েছিলাম! বার্থডের সাথে সাথে মিশন গার্লফ্রেন্ডের আপডেট দিতে কিন্তু ভুলো না! 🤣'
+            );
+        }
+
+        let dodgeCount = 0;
+        function dodgeWaitBtn() {
+            if (dodgeCount < 2) {
+                const btn = document.getElementById('wait-btn');
+                const x = (Math.random() - 0.5) * 90;
+                const y = (Math.random() - 0.5) * 35;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+                dodgeCount++;
+            }
+        }
+
+        function promiseWait() {
+            showModal(
+                '😅',
+                'আচ্ছা, ছাড় দিলাম!',
+                'আজকে তোমার বার্থডে বলে একটু সময় দিলাম... কিন্তু নেক্সট বার্থডের আগে চাই কিন্তু! মনে রেখো, ম্যাডাম! 😜'
+            );
+        }
+
+        /* ----------------------------------------
+           7. 3D Flip Mystery Gift Cards
+        ---------------------------------------- */
+        function flipGiftCard(cardEl) {
+            if (!cardEl.classList.contains('flipped')) {
+                cardEl.classList.add('flipped');
+                fireRoseConfetti(40);
+                playChime();
+            } else {
+                cardEl.classList.remove('flipped');
+            }
+        }
+
+        /* ----------------------------------------
+           8. Custom Modal Controls
+        ---------------------------------------- */
+        function showModal(icon, title, text) {
+            const modal = document.getElementById('custom-modal');
+            const panel = document.getElementById('modal-panel');
+            document.getElementById('modal-icon').innerText = icon;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('scale-95');
+                panel.classList.add('scale-100');
+            }, 15);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const panel = document.getElementById('modal-panel');
+            modal.classList.add('opacity-0');
+            panel.classList.remove('scale-100');
+            panel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
